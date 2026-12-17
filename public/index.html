@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阅座 · 图书馆预约助手</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="loading">
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#5145b8"/><circle cx="20" cy="11" r="4" fill="#ffca83"/><path fill="white" d="M7 13q6 0 12 6v12q-5-5-12-5zm26 0q-6 0-12 6v12q5-5 12-5z"/></svg>
+        <h1>阅座</h1><span>广州大学图书馆预约助手</span>
+      </div>
+      <div class="masthead-actions"><button class="close-button" id="guide">使用引导</button>
+        <div class="status-pill" id="statusPill"><span></span><b>正在读取状态</b></div>
+        <button class="close-button" id="shutdownButton">关闭控制面板</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="intro" hidden>
+        <div class="ticket"><small>使用引导</small><b id="step"></b></div>
+        <div class="trail" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 id="question" tabindex="-1"></h2><p id="help"></p>
+      </section>
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="section-mark">明日座位</span>
+          <h2><span id="heroSeat">待选择</span><small id="heroArea"></small></h2>
+          <p>定时预约 ·  <strong id="heroTime">07:15</strong> · 次日</p>
+        </div>
+        <img class="desk" src="/reading.svg" alt="">
+        <div class="hero-command-area">
+          <div class="hero-actions">
+            <button class="button ghost" id="loginButton">登录图书馆</button>
+            <button class="button primary" id="runButton">立即预约明天</button>
+          </div>
+          <div class="rest-actions" aria-label="休息日设置">
+            <button class="rest-button" id="restTodayButton" data-offset="0"><b>今天休息</b><small id="restTodayDate">--</small></button>
+            <button class="rest-button" id="restTomorrowButton" data-offset="1"><b>明天休息</b><small id="restTomorrowDate">--</small></button>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="timeline-card">
+        <div class="section-heading">
+          <div><span class="section-mark">全天计划</span><h2>预约时段</h2></div>
+          <div class="presets">
+            <button data-preset="current">08:00–21:00</button>
+            <button data-preset="future">08:30–21:45</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+        <div class="timeline-labels"></div>
+        <div id="slotEditor" class="slot-editor"></div>
+        <button class="text-button" id="addSlotButton">＋ 添加一个时段</button>
+      </section>
+
+      <div class="columns">
+        <section class="panel">
+          <div class="section-heading"><div><span class="section-mark">位置</span><h2>座位优先级</h2></div></div>
+
+          <button class="button import" id="importRoom">从官网选择区域　↗</button>
+          <p id="importStatus" role="status"></p>
+          <div class="field-grid">
+            <label><span>首选区域</span><select id="area"></select></label>
+            <label><span>首选座位</span><select id="preferredSeat"></select></label>
+            <label><span>备选区域（可选）</span><select id="backupArea"></select></label>
+            <label><span>备选座位</span><select id="backupSeat"></select></label>
+          </div>
+          <button class="text-button" id="addBackup">＋ 添加备选</button>
+          <ol id="backups"></ol>
+          <div class="continuity-note"><b>全天同座</b><span>全部时段可用才提交</span></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><div><span class="section-mark">自动运行</span><h2>运行计划</h2></div></div>
+          <label class="time-control"><span>运行时间</span><input id="runTime" type="time"></label>
+          <div class="days" id="weekdays"></div>
+          <div class="switches">
+            <label><input id="copyFirst" type="checkbox"><span>优先复制预约</span></label>
+            <label><input id="notify" type="checkbox"><span>成功或失败时通知</span></label>
+            <label><input id="headlessScheduled" type="checkbox"><span>自动运行时隐藏浏览器</span></label>
+            <label><input id="catchUpEnabled" type="checkbox"><span>错过或失败后自动补约</span></label>
+            <label><input id="launchAtLogin" type="checkbox"><span>登录 Windows 后后台启动控制面板</span></label>
+          </div>
+          <div class="retry-controls">
+            <label><span>重试间隔（分钟）</span><select id="retryIntervalMinutes"></select></label>
+            <label><span>补约截止时间</span><input id="retryUntil" type="time"></label>
+          </div>
+          <details class="credential-box">
+            <summary class="credential-heading">
+              <div><b>自动登录</b><small id="credentialStatus">尚未保存登录信息</small></div>
+              <span aria-hidden="true">⌄</span>
+            </summary>
+            <label><span>学号</span><input id="studentId" inputmode="numeric" autocomplete="username" placeholder="输入学号"></label>
+            <label><span>密码</span><input id="studentPassword" type="password" autocomplete="current-password" placeholder="仅用于学校统一认证"></label>
+            <div class="credential-actions">
+              <button class="button compact" id="saveCredentialsButton">加密保存</button>
+              <button class="text-button danger" id="deleteCredentialsButton">删除登录信息</button>
+            </div>
+            <p>Windows 本机加密 · 验证码需手动完成</p>
+          </details>
+          <div class="task-box">
+            <div><b id="taskTitle">尚未安装每日任务</b><small id="taskHint">保存设置后，点击安装即可每天运行。</small></div>
+            <button class="button compact" id="taskButton">安装每日任务</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel log-panel">
+        <div class="section-heading">
+          <div><span class="section-mark">运行记录</span><h2>最近状态</h2></div>
+          <button class="button save" id="saveButton">保存所有设置</button>
+        </div>
+        <div class="log-list" id="logList"><p class="empty">还没有运行记录。</p></div>
+      </section>
+      <section id="review" class="panel" hidden><h2>明日座位</h2><p id="summary"></p><p>保存后可手动预约或安装每日任务。</p></section>
+      <div id="nav" hidden><button class="button ghost" id="back">上一步</button><button class="button primary" id="next">下一步</button></div>
+    </main>
+    <footer>非官方工具 · 数据仅存本机</footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+.pnpm-store/
+data/*
+!data/config.example.json
+*.log
+.env*
+test/.*.json

@@ -1,0 +1,15 @@
+{
+  "name": "gzhu-library-booking-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "广州大学图书馆座位预约助手",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "run": "node src/scheduled.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
