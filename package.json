@@ -2,6 +2,7 @@
   "name": "gzhu-library-booking-assistant",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "广州大学图书馆座位预约助手",
   "main": "src/server.js",
   "scripts": {
